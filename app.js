@@ -82,6 +82,68 @@ const firebaseConfig = {
 
   // Listen to DB
   function startListeners() {
+
+    //---
+
+    // Comanda PWM
+
+const pwmSlider = document.getElementById("pwmSlider");
+
+const pwmStatus = document.getElementById("pwmStatus");
+
+const pwmValue = document.getElementById("pwmValue");
+
+// Afisarea valorii PWM
+
+function afisarePWM(valoare) {
+
+    pwmSlider.value = valoare;
+
+    pwmValue.textContent =
+        "Valoare PWM: " + valoare;
+
+    pwmStatus.textContent =
+        "Factor de umplere: " +
+        (valoare * 100 / 255).toFixed(1) + "%";
+}
+
+// Citirea valorii din Firebase
+
+onValue(ref(db, "/pwm1"), (snapshot) => {
+
+    let valoare = snapshot.val();
+
+    if (typeof valoare === "number") {
+        afisarePWM(valoare);
+        pwmSlider.disabled = false;
+    }
+
+});
+
+// Actualizarea afisajului la deplasarea cursorului
+
+pwmSlider.oninput = () => {
+
+    afisarePWM(Number(pwmSlider.value));
+
+};
+
+// Transmiterea valorii catre Firebase
+
+pwmSlider.onchange = async () => {
+
+    let valoare = Number(pwmSlider.value);
+
+    try {
+        await set(ref(db, "/pwm1"), valoare);
+    }
+    catch (eroare) {
+        pwmStatus.textContent = "Eroare de transmitere";
+        console.error(eroare);
+    }
+
+};
+    
     //---
 
     // Afisarea valorii ADC
