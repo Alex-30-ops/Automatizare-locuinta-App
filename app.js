@@ -82,6 +82,29 @@ const firebaseConfig = {
 
   // Listen to DB
   function startListeners() {
+    
+    onValue(ref(db, "/buton1"), (snapshot) => {
+
+    let stare = snapshot.val();
+
+    let indicator = document.getElementById("butonStatus");
+
+    if (stare === 1) {
+        indicator.textContent = "Buton K1: APASAT";
+        indicator.style.color = "#9effae";
+    }
+    else if (stare === 0) {
+        indicator.textContent = "Buton K1: ELIBERAT";
+        indicator.style.color = "#d1d1d1";
+    }
+    else {
+        indicator.textContent = "Buton K1: NECUNOSCUT";
+    }
+
+  });
+
+
+    
     ["gpio1", "gpio2", "gpio3"].forEach((key) => {
       onValue(ref(db, "/" + key), (snapshot) => {
         let value = snapshot.val() ? 1 : 0;
