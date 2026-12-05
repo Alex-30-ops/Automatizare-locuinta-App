@@ -82,6 +82,36 @@ const firebaseConfig = {
 
   // Listen to DB
   function startListeners() {
+    //---
+
+    // Afisarea valorii ADC
+
+onValue(ref(db, "/adc1"), (snapshot) => {
+
+    let valoare = snapshot.val();
+
+    document.getElementById("adcStatus").textContent =
+        "Valoare ADC: " + valoare;
+
+});
+
+// Afisarea tensiunii
+
+onValue(ref(db, "/tensiune1"), (snapshot) => {
+
+    let tensiune_mV = snapshot.val();
+
+    let tensiune_V = tensiune_mV / 1000;
+
+    document.getElementById("tensiuneStatus").textContent =
+        "Tensiune: " + tensiune_V.toFixed(3) + " V";
+
+    document.getElementById("indicatorAnalogic").value =
+        tensiune_mV;
+
+});
+
+    //---
     
     onValue(ref(db, "/buton1"), (snapshot) => {
 
@@ -102,7 +132,7 @@ const firebaseConfig = {
     }
 
   });
-
+    //---
 
     
     ["gpio1", "gpio2", "gpio3"].forEach((key) => {
