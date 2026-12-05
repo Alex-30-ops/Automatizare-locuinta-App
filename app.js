@@ -90,6 +90,8 @@ onValue(ref(db, "/adc1"), (snapshot) => {
 
     let valoare = snapshot.val();
 
+   console.log("ADC receptionat, valoare");
+
     document.getElementById("adcStatus").textContent =
         "Valoare ADC: " + valoare;
 
@@ -100,7 +102,8 @@ onValue(ref(db, "/adc1"), (snapshot) => {
 onValue(ref(db, "/tensiune1"), (snapshot) => {
 
     let tensiune_mV = snapshot.val();
-
+    console.log("Tensiune receptionata:", tensiune_mV);
+  
     let tensiune_V = tensiune_mV / 1000;
 
     document.getElementById("tensiuneStatus").textContent =
