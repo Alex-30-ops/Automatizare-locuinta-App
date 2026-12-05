@@ -90,7 +90,7 @@ onValue(ref(db, "/adc1"), (snapshot) => {
 
     let valoare = snapshot.val();
 
-   console.log("ADC receptionat, valoare");
+   console.log("ADC receptionat", valoare);
 
     document.getElementById("adcStatus").textContent =
         "Valoare ADC: " + valoare;
